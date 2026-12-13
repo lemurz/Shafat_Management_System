@@ -1,1 +1,32 @@
-<app-root>
+<div class="app-layout">
+  <aside class="sidebar">
+    <p class="app-name">Student Management System</p>
+
+    <nav aria-label="Student navigation">
+      <a
+        pButton
+        routerLink="/students"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        [text]="true"
+      >
+        <span pButtonLabel>Student List</span>
+      </a>
+
+      <a
+        pButton
+        routerLink="/students/create"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [text]="true"
+      >
+        <span pButtonLabel>Create Student</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="page-content">
+    <router-outlet />
+  </main>
+</div>

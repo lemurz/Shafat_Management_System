@@ -1,9 +1,70 @@
-:host {
-    display : flex;
-    flex-direction : column;
+html,
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
 }
 
-html, body {
-    margin : 0;
-    font-family : Arial, sans-serif;
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  box-sizing: border-box;
+  width: 16rem;
+  flex-shrink: 0;
+  padding: 1.5rem;
+  background: #f1f5f9;
+  color: #172b4d;
+}
+
+.app-name {
+  margin: 0 0 2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+nav a {
+  justify-content: flex-start;
+  text-decoration: none;
+  color: #17365d;
+}
+
+nav a.active {
+  background: #dbeafe;
+  font-weight: 700;
+}
+
+nav a:focus-visible {
+  outline: 3px solid #17365d;
+  outline-offset: 2px;
+}
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
+  background: #ffffff;
+  color: #172b4d;
+}
+
+@media (max-width: 600px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
 }

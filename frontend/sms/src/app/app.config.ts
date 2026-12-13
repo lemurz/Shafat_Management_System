@@ -1,8 +1,8 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
 import { providePrimeNG } from 'primeng/config';
-import Material from '@primeuix/themes/material';
+import { provideHttpClient } from '@angular/common/http';
+import Aura from '@primeuix/themes/aura';
 
 import { routes } from './app.routes';
 
@@ -12,9 +12,13 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     providePrimeNG({
       theme : {
-        preset : Material,
+        preset : Aura,
+        options : {
+          darkModeSelector: false,
+        }
       },
     }),
+    provideHttpClient(),
   ]
 };
 

@@ -1,1 +1,152 @@
-<p>student-list works!</p>
+<section class="student-list" aria-labelledby="student-list-heading">
+  <h1 id="student-list-heading">Students</h1>
+
+  <p role="status">{{ message() }}</p>
+
+  <div class="filters">
+    <div class="field">
+      <label for="student-search">Search by name</label>
+      <input
+        pInputText
+        id="student-search"
+        type="search"
+        placeholder="Enter a student name"
+        [value]="searchText()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="status-filter">Paid status</label>
+      <select
+        id="status-filter"
+        [value]="statusFilter()"
+        (change)="onStatusFilterChange($event)"
+      >
+        <option value="">All statuses</option>
+        @for (status of paidStatuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <p-table
+    [value]="filteredStudents()"
+    [paginator]="true"
+    [rows]="10"
+    [first]="firstRow()"
+    (firstChange)="firstRow.set($event)"
+    [tableStyle]="{ 'min-width': '44rem' }"
+    dataKey="id"
+  >
+    <ng-template #header>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Phone number</th>
+        <th scope="col">bKash number</th>
+        <th scope="col">Paid status</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-student>
+      <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.phone_number }}</td>
+        <td>{{ student.bkash_number }}</td>
+        <td>{{ student.paid_status }}</td>
+        <td>
+          <div class="row-actions">
+            <button
+              pButton
+              type="button"
+              [outlined]="true"
+              [attr.aria-label]="'View details for ' + student.name"
+              (click)="showDetails(student)"
+            >
+              <span aria-hidden="true">ⓘ</span>
+              <span pButtonLabel>Details</span>
+            </button>
+
+            <button
+              pButton
+              type="button"
+              severity="danger"
+              [outlined]="true"
+              [attr.aria-label]="'Delete ' + student.name"
+              (click)="requestDelete(student)"
+            >
+              <span pButtonLabel>Delete</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="5">No students match your search and filter.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>
+
+<p-dialog
+  header="Student details"
+  [modal]="true"
+  [visible]="selectedStudent() !== null"
+  (visibleChange)="!$event && closeDetails()"
+  [style]="{ width: 'min(30rem, 95vw)' }"
+>
+  @if (selectedStudent(); as student) {
+    <dl class="details">
+      <dt>Name</dt>
+      <dd>{{ student.name }}</dd>
+
+      <dt>Phone number</dt>
+      <dd>{{ student.phone_number }}</dd>
+
+      <dt>bKash number</dt>
+      <dd>{{ student.bkash_number }}</dd>
+
+      <dt>Address</dt>
+      <dd>{{ student.address }}</dd>
+    </dl>
+
+    <div class="field">
+      <label for="student-paid-status">Paid status</label>
+      <select
+        id="student-paid-status"
+        [value]="student.paid_status"
+        (change)="updatePaidStatus($event)"
+      >
+        @for (status of paidStatuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+  }
+</p-dialog>
+
+<p-dialog
+  header="Delete student"
+  [modal]="true"
+  [visible]="studentToDelete() !== null"
+  (visibleChange)="!$event && cancelDelete()"
+  [style]="{ width: 'min(28rem, 95vw)' }"
+>
+  @if (studentToDelete(); as student) {
+    <p>Remove {{ student.name }} from the student list?</p>
+
+    <div class="dialog-actions">
+      <button pButton type="button" [outlined]="true" (click)="cancelDelete()">
+        <span pButtonLabel>Cancel</span>
+      </button>
+
+      <button pButton type="button" severity="danger" (click)="confirmDelete()">
+        <span pButtonLabel>Delete student</span>
+      </button>
+    </div>
+  }
+</p-dialog>

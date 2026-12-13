@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+## App Secrets ##
+secrets.yaml
+
+## Database ##
+data/
+
+## Maven ##
+.mvn/

@@ -1,1 +1,133 @@
-<p>student-create works!</p>
+<div class="heading-area">
+  <h2>Create a student</h2>
+</div>
+
+<div class="student-form-area">
+  <form class="student-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="student-name">Name</label>
+      <input
+        pInputText
+        id="student-name"
+        type="text"
+        formControlName="name"
+        required
+        [invalid]="form.controls.name.invalid && form.controls.name.touched"
+        [attr.aria-invalid]="form.controls.name.invalid && form.controls.name.touched"
+        [attr.aria-describedby]="form.controls.name.invalid && form.controls.name.touched ? 'name-error' : null"
+      />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        <small class="error" id="name-error">Enter a name.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="student-phone">Phone number</label>
+      <input
+        pInputText
+        id="student-phone"
+        type="tel"
+        formControlName="phone_number"
+        required
+        [invalid]="form.controls.phone_number.invalid && form.controls.phone_number.touched"
+        [attr.aria-invalid]="form.controls.phone_number.invalid && form.controls.phone_number.touched"
+        [attr.aria-describedby]="form.controls.phone_number.invalid && form.controls.phone_number.touched ? 'phone-error' : null"
+      />
+      @if (form.controls.phone_number.invalid && form.controls.phone_number.touched) {
+        <small class="error" id="phone-error">
+          Enter a valid phone number, for example 01712345678.
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="student-address">Address</label>
+      <input
+        pInputText
+        id="student-address"
+        type="text"
+        formControlName="address"
+        required
+        [invalid]="form.controls.address.invalid && form.controls.address.touched"
+        [attr.aria-invalid]="form.controls.address.invalid && form.controls.address.touched"
+        [attr.aria-describedby]="form.controls.address.invalid && form.controls.address.touched ? 'address-error' : null"
+      />
+      @if (form.controls.address.invalid && form.controls.address.touched) {
+        <small class="error" id="address-error">Enter an address.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="student-bkash">bKash number</label>
+      <input
+        pInputText
+        id="student-bkash"
+        type="tel"
+        formControlName="bkash_number"
+        required
+        [invalid]="form.controls.bkash_number.invalid && form.controls.bkash_number.touched"
+        [attr.aria-invalid]="form.controls.bkash_number.invalid && form.controls.bkash_number.touched"
+        [attr.aria-describedby]="form.controls.bkash_number.invalid && form.controls.bkash_number.touched ? 'bkash-error' : null"
+      />
+      @if (form.controls.bkash_number.invalid && form.controls.bkash_number.touched) {
+        <small class="error" id="bkash-error">
+          Enter a valid bKash number, for example 01712345678.
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="student-paid-status">Paid status</label>
+
+      <select
+        id="student-paid-status"
+        formControlName="paid_status"
+        required
+        [attr.aria-invalid]="form.controls.paid_status.invalid && form.controls.paid_status.touched"
+        [attr.aria-describedby]="form.controls.paid_status.invalid && form.controls.paid_status.touched ? 'paid-status-error' : null"
+      >
+        <option value="">Select a status</option>
+        @for (status of paidStatuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+
+      @if (form.controls.paid_status.invalid && form.controls.paid_status.touched) {
+        <small class="error" id="paid-status-error">
+          Select a paid status.
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="student-joining-date">Joining date</label>
+
+      <input
+        pInputText
+        id="student-joining-date"
+        type="date"
+        formControlName="joining_date"
+        required
+        [invalid]="form.controls.joining_date.invalid && form.controls.joining_date.touched"
+        [attr.aria-invalid]="form.controls.joining_date.invalid && form.controls.joining_date.touched"
+        [attr.aria-describedby]="form.controls.joining_date.invalid && form.controls.joining_date.touched ? 'joining-date-error' : null"
+      />
+
+      @if (form.controls.joining_date.invalid && form.controls.joining_date.touched) {
+        <small class="error" id="joining-date-error">
+          Select a joining date.
+        </small>
+      }
+    </div>
+
+    <div class="button-area">
+      <p-button
+        type="submit"
+        [label]="saving() ? 'Saving...' : 'Create Student'"
+        [disabled]="saving()"
+      />
+    </div>
+
+    <p role="status">{{ message() }}</p>
+  </form>
+</div>
